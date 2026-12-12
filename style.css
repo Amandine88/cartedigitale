@@ -3,8 +3,7 @@
             font-family: Montserrat, sans-serif;
         }
         .container {
-            background: #EEAECA;
-background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
+            background: linear-gradient(-45deg, rgba(238, 174, 202, 1) 0%, rgb(122, 176, 237) 50%, rgb(168, 113, 235) 100%);
             width: 100%;
             /* prct largeur */
             min-height: 100vh;
@@ -12,25 +11,63 @@ background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 23
             display: flex;
             justify-content: center;
             align-items: center;
+            background-size: 300% 300%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
         }
         .digicard {
-            background-color:rosybrown;
             width:50%;
+            text-align: center;
+            aspect-ratio: 85/55px;
+            max-width: 550px;
+            box-sizing: border-box;
+            perspective: 1000px;
+            tabindex: 0;
+            }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            transition: transform 0.6s;
+            background-color:rgb(226, 144, 191);
             padding: 20px;
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            text-align: center;
+            box-sizing: border-box;
+            backface-visibility: hidden;
+            grid-area: 1 / 1;
+        }
+        .card-inner {
+            display: grid;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        .digicard:hover .card-inner {
+            transform: rotateY(180deg);
         }
         .digicard h1 {
-            font-family: "Dancing Script", cursive;
+            font-family: "Montserrat", sans-serif;
             margin-top: 8px;
             font-size: 24px;
-            color: #333;
+            color: #3a052c;
+            font-weight: 600;
         }
         .digicard p {
             margin: 5px 0 0;
             font-size: 18px;
-            color: #e4dcdc;
+            color: #3a052c;
         }
         /* .container > .digicard > div { */
         /* border: 1px solid rgb(15, 15, 15); */
@@ -41,14 +78,14 @@ background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 23
             padding:2%;
         }
         .photo{
-            width: 150px;
-            height: 150px;
+            width: 110px;
+            height: 110px;
             background-color: #ccc;
             /* border: 1px solid rgb(65, 94, 223); */
         }
         /* .titre{ */
         .card-content{
-            padding: 50px;
+            padding: 20px;
         }
         .card-logo{
             display: flex;
@@ -63,7 +100,7 @@ background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 23
             font-weight: bold;
             padding: 8px 12px;
             background-color: #EEAECA;
-            border-radius: 2px;
+            border-radius: 30px;
         }
         .logos a:hover {
             background-color: #f56fa9;
@@ -71,7 +108,11 @@ background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 23
         .card-footer a{
             display: inline-block;
             background-color: #EEAECA;
-            color: #141414
+            color: #141414;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 11px;
         }
         .card-footer a:hover{
             background-color: #f56fa9;
@@ -91,7 +132,8 @@ background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 23
             color: #922052;
         }
         .card-footer {
-            margin-top: 20px;
+            margin-top: 10px;
+            padding: 11px;
             
         }
         .infos {
@@ -102,15 +144,22 @@ background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 23
         }
         @media (max-width: 600px) {
       .digicard {
-        width: 80%;}
+        width: 92%;}
         .card-content {
-        padding: 20px;}
+        padding: 4px;}
         .photo {
-        width: 120px;}
+        width: 55px;
+        height: 55px;
+        }
         .card-logo{
         flex-wrap: wrap;
-        gap: 30px;}
-        .digicard p {
-            font-size: 15px;
+        gap: 6px;}
+        .digicard p , .logos a, .card-footer a {
+            font-size: 11px;
+            padding: 4px;
         }
+        .digicard h1, .titre {
+            font-size: 18px;
+        }
+
       }
